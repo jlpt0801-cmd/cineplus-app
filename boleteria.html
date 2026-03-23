@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra de Boletos - Cinepolis Perú</title>
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="boleteria.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>COMPRA DE BOLETOS</h1>
+        <p>Reserva tus entradas para la mejor experiencia cinematográfica</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <!-- Sección de selección -->
+        <div>
+            <!-- Selector de película -->
+            <div class="movie-selector">
+                <label for="movie"><i class="fas fa-film"></i> SELECCIONA UNA PELÍCULA</label>
+                <select id="movie">
+                    <option value="">-- Elige una película --</option>
+                    <option value="lilo" data-poster="Images/lilo.jpg">LILO & STITCH: LIVE ACTION</option>
+                    <option value="imposible" data-poster="Images/imposible.jpg">MISIÓN IMPOSIBLE: SENTENCIA FINAL</option>
+                    <option value="destino" data-poster="Images/destino.jpg">DESTINO FINAL: LAZOS DE SANGRE</option>
+                    <option value="karate" data-poster="Images/karate.jpg">KARATE KID: LEYENDAS</option>
+                    <option value="chica" data-poster="Images/lachica.jpg">LA CHICA DE LA AGUJA</option>
+                    <option value="soltera" data-poster="Images/soltera.jpg">SOLTERA, CASADA, VIUDA, DIVORCIADA 2</option>
+                    <option value="vengadores" data-poster="Images/vengadores.jpg">THUNDERBOLTS</option>
+                    <option value="minecraft" data-poster="Images/minecraft.jpg">MINECRAFT: LA PELÍCULA</option>
+                    <option value="jurassic" data-poster="Images/jurassic.jpg">JURASSIC WORLD REBIRTH</option>
+                    <option value="farfan" data-poster="Images/farfan.jpg" selected>LA FOQUITA: EL 10 DE LA CALLE</option>
+                </select>
+            </div>
+            
+            <!-- Selectores de cine y función -->
+            <div class="cinema-section">
+                <h2 class="section-title">Selecciona tu función</h2>
+                
+                <!-- Cine -->
+                <div class="select-group">
+                    <label for="cinema"><i class="fas fa-map-marker-alt"></i> Cine</label>
+                    <select id="cinema">
+                        <option value="">Selecciona un cine</option>
+                        <option value="cine1">Cineplanet Megaplaza</option>
+                        <option value="cine2">Cineplanet Alcázar</option>
+                        <option value="cine3">Cinepolis Jockey Plaza</option>
+                        <option value="cine4">UVK Larcomar</option>
+                        <option value="cine5">Cinemark Perú</option>
+                    </select>
+                </div>
+                
+                <!-- Fecha -->
+                <div class="select-group">
+                    <label for="date"><i class="far fa-calendar-alt"></i> Fecha</label>
+                    <select id="date">
+                        <option value="">Selecciona una fecha</option>
+                        <!-- Las opciones se generarán con JavaScript -->
+                    </select>
+                </div>
+                
+                <!-- Horarios -->
+                <h3 class="time-title">Horarios disponibles</h3>
+                <div class="time-slots">
+                    <div class="time-slot">10:00 AM</div>
+                    <div class="time-slot">12:30 PM</div>
+                    <div class="time-slot selected">3:00 PM</div>
+                    <div class="time-slot">5:30 PM</div>
+                    <div class="time-slot">8:00 PM</div>
+                    <div class="time-slot">10:30 PM</div>
+                </div>
+                
+                <!-- Mapa de asientos -->
+                <div class="seat-map">
+                    <div class="screen">PANTALLA</div>
+                    
+                    <div class="seats-grid">
+                        <!-- Fila 1 -->
+                        <div class="seat-row">
+                            <div class="seat">1</div>
+                            <div class="seat">2</div>
+                            <div class="seat">3</div>
+                            <div class="seat">4</div>
+                            <div class="seat">5</div>
+                            <div class="seat">6</div>
+                            <div class="seat">7</div>
+                            <div class="seat">8</div>
+                        </div>
+                        
+                        <!-- Fila 2 -->
+                        <div class="seat-row">
+                            <div class="seat">9</div>
+                            <div class="seat">10</div>
+                            <div class="seat selected">11</div>
+                            <div class="seat selected">12</div>
+                            <div class="seat occupied">13</div>
+                            <div class="seat">14</div>
+                            <div class="seat">15</div>
+                            <div class="seat">16</div>
+                        </div>
+                        
+                        <!-- Fila 3 -->
+                        <div class="seat-row">
+                            <div class="seat">17</div>
+                            <div class="seat">18</div>
+                            <div class="seat">19</div>
+                            <div class="seat occupied">20</div>
+                            <div class="seat occupied">21</div>
+                            <div class="seat">22</div>
+                            <div class="seat">23</div>
+                            <div class="seat">24</div>
+                        </div>
+                        
+                        <!-- Fila 4 -->
+                        <div class="seat-row">
+                            <div class="seat">25</div>
+                            <div class="seat">26</div>
+                            <div class="seat">27</div>
+                            <div class="seat">28</div>
+                            <div class="seat">29</div>
+                            <div class="seat">30</div>
+                            <div class="seat">31</div>
+                            <div class="seat">32</div>
+                        </div>
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="seat legend selected"></div>
+                            <span>Seleccionado</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat legend"></div>
+                            <span>Disponible</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat legend occupied"></div>
+                            <span>Ocupado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resumen de compra -->
+        <div class="summary">
+            <h3 class="summary-title">Resumen de compra</h3>
+            <img src="Images/farfan.jpg" alt="La Foquita: El 10 de la calle" class="movie-poster" id="summary-poster">
+            
+            <div class="summary-details">
+                <div class="detail-row">
+                    <span>Película:</span>
+                    <span id="summary-movie">La Foquita: El 10 de la calle</span>
+                </div>
+                <div class="detail-row">
+                    <span>Cine:</span>
+                    <span id="summary-cinema">Cineplanet Megaplaza</span>
+                </div>
+                <div class="detail-row">
+                    <span>Sala:</span>
+                    <span id="summary-room">Sala 5</span>
+                </div>
+                <div class="detail-row">
+                    <span>Fecha:</span>
+                    <span id="summary-date">15 Junio 2025</span>
+                </div>
+                <div class="detail-row">
+                    <span>Hora:</span>
+                    <span id="summary-time">3:00 PM</span>
+                </div>
+                <div class="detail-row">
+                    <span>Asientos:</span>
+                    <span id="summary-seats">Fila 2 - 11, 12</span>
+                </div>
+                <div class="detail-row">
+                    <span>Entradas:</span>
+                    <span id="summary-tickets">2 x S/ 15.00</span>
+                </div>
+                <div class="detail-row total">
+                    <span>Total:</span>
+                    <span id="summary-total">S/ 30.00</span>
+                </div>
+            </div>
+            
+            <button class="btn" id="proceed-payment">
+                <i class="fas fa-credit-card"></i> Proceder al Pago
+            </button>
+            
+            <p class="secure-payment">
+                <i class="fas fa-lock"></i> Pago seguro | Todas las tarjetas aceptadas
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 CINEPOLIS - TODOS LOS DERECHOS RESERVADOS | EXPERIENCIA FUTURISTA</p>
+    </footer>
+
+    <!-- Modal de Pago -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>MÉTODO DE PAGO</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-methods">
+                    <div class="payment-method selected" data-method="visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                    </div>
+                    <div class="payment-method" data-method="mastercard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                    </div>
+                    <div class="payment-method" data-method="yape">
+                        <img src="https://www.paymentmedia.com/gallery/66c7833179e51yape_pos.jpg" alt="Yape">
+                    </div>
+                    <div class="payment-method" data-method="plin">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN94zsmpdqN7p2ugqBBrPygthpvfIsDB4QJA&s" alt="Plin">
+                    </div>
+                </div>
+                
+                <div class="payment-form" id="card-form">
+                    <div class="form-group">
+                        <label for="card-number">Número de Tarjeta</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Fecha Exp.</label>
+                            <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Nombre en la Tarjeta</label>
+                        <input type="text" id="card-name" placeholder="JUAN PEREZ">
+                    </div>
+                </div>
+                
+                <div class="payment-form hidden" id="yape-form">
+                    <div class="qr-code">
+                        <img src="Images/qr.jpeg" alt="QR de Yape">
+                    </div>
+                    <p class="payment-instructions">
+                        <strong>Instrucciones:</strong><br>
+                        1. Abre la app de Yape<br>
+                        2. Escanea el código QR<br>
+                        3. Confirma el pago de <span id="yape-amount">S/ 30.00</span>
+                    </p>
+                </div>
+                
+                <div class="payment-form hidden" id="plin-form">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Cinepolis-Pago-789012" alt="QR de Plin">
+                    </div>
+                    <p class="payment-instructions">
+                        <strong>Instrucciones:</strong><br>
+                        1. Abre la app de Plin<br>
+                        2. Escanea el código QR<br>
+                        3. Confirma el pago de <span id="plin-amount">S/ 30.00</span>
+                    </p>
+                </div>
+                
+                <div class="payment-status hidden" id="payment-processing">
+                    <div class="loader"></div>
+                    <p>Procesando tu pago...</p>
+                </div>
+                
+                <div class="payment-status hidden" id="payment-success">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn close-btn" id="cancel-payment">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button class="btn confirm-btn" id="confirm-payment" disabled>
+                    <i class="fas fa-check"></i> Confirmar Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>¡COMPRA EXITOSA! 🎬🎟️</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-status">
+                    <i class="fas fa-check-circle"></i>
+                    <p>¡Pago confirmado y registrado!</p>
+                    <p class="small-text">ID de transacción: <span id="ticket-id">#ORD-000000</span></p>
+                </div>
+                <div class="ticket">
+                    <div class="ticket-header">
+                        <img src="https://static.cinepolis.com/favicon.ico" alt="Cinepolis" class="ticket-logo">
+                        <h4>BOLETA ELECTRÓNICA</h4>
+                        <p class="ticket-id" id="ticket-id">#ORD-000000</p>
+                    </div>
+                    
+                    <div class="ticket-details">
+                        <div class="detail-row">
+                            <span>Película:</span>
+                            <span id="ticket-movie">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Cine:</span>
+                            <span id="ticket-cinema">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Sala:</span>
+                            <span id="ticket-room">Sala 5</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Fecha:</span>
+                            <span id="ticket-date">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Hora:</span>
+                            <span id="ticket-time">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Asientos:</span>
+                            <span id="ticket-seats">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Entradas:</span>
+                            <span id="ticket-tickets">-</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Total:</span>
+                            <span id="ticket-total">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-footer">
+                        <p>🎉 ¡Disfruta tu película! 🍿</p>
+                        <p class="small-text">Presentar este código en taquilla</p>
+                        <div class="ticket-barcode">⎸⎸▏▏⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸⎸▕▕⎸⎸</div>
+                        <p class="small-text">Gracias por preferir Cinepolis</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn print-btn" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+                <button class="btn close-btn" id="close-modal-btn">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Confirmado -->
+    <div class="modal-overlay" id="payment-confirmed-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>¡PAGO CONFIRMADO!</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-status">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Tu pago ha sido confirmado por el administrador</p>
+                    <p class="small-text">Ahora puedes imprimir tus boletos</p>
+                    <p class="small-text">ID de transacción: <span id="confirmed-ticket-id">#ORD-000000</span></p>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <button class="btn close-btn" id="view-ticket-btn">
+                        <i class="fas fa-ticket-alt"></i> Ver Boletos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="boleteria.js"></script>
+</body>
+</html>

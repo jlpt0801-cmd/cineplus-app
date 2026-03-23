@@ -1,0 +1,388 @@
+:root {
+    --fifa-blue: #0033a0;
+    --fifa-light-blue: #00aeef;
+    --fifa-red: #ed1c24;
+    --dark: #0a0a0a;
+    --light: #ffffff;
+    --accent: #00f0ff; 
+    --dark: #141414;   /* Color de fondo oscuro */
+}
+
+/* Estilos generales */
+body {
+    font-family: 'DIN Next', Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark);
+    min-height: 100vh;
+        overflow-y: hidden; /* Oculta el scroll vertical */
+    overflow-x: hidden; /* Oculta el scroll horizontal */
+}
+
+/* Video de fondo dinámico */
+.dynamic-bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.dynamic-bg-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dynamic-bg-video.active {
+    opacity: 0.7;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 20%);
+    z-index: 1;
+}
+
+/* Encabezado */
+.fifa-header {
+    padding: 2rem 3rem;
+    position: relative;
+    z-index: 10;
+}
+
+.fifa-title {
+    font-size: 3.5rem;
+    margin: 0;
+    color: var(--fifa-light-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin: 0.5rem 0 0;
+    color: var(--light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* Sección destacados */
+.highlight-section {
+    padding: 0 3rem 3rem;
+    position: relative;
+    z-index: 5;
+}
+
+.highlight-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--light);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Carrusel de partidos */
+.matches-carousel {
+    position: relative;
+}
+
+.matches-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+}
+
+.matches-container::-webkit-scrollbar {
+    height: 6px;
+    background-color: transparent;
+}
+
+.matches-container::-webkit-scrollbar-thumb {
+    background-color: var(--fifa-light-blue);
+    border-radius: 3px;
+}
+
+.match-item {
+    flex: 0 0 320px;
+    background: rgba(30, 30, 30, 0.8);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    scroll-snap-align: start;
+    border-left: 4px solid var(--fifa-light-blue);
+    cursor: pointer;
+}
+
+.match-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.match-badge {
+    background-color: var(--fifa-red);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.match-content {
+    padding: 1.5rem;
+}
+
+.match-teams {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    color: var(--light);
+    font-weight: 700;
+}
+
+.match-info {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.match-progress {
+    margin-top: 1rem;
+}
+
+.progress-bar {
+    height: 4px;
+    background-color: var(--fifa-light-blue);
+    border-radius: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    color: var(--fifa-light-blue);
+    font-weight: 500;
+}
+
+/* Flechas de navegación */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(100% + 6rem);
+    left: -3rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.carousel-button {
+    background-color: rgba(0, 174, 239, 0.7);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 60px;
+    font-size: 20px;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.carousel-button:hover {
+    background-color: var(--fifa-light-blue);
+    transform: scale(1.1);
+}
+
+/* Barra de navegación superior */
+.nav-tabs {
+    display: flex;
+    justify-content: center; /* Centra los elementos principales */
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative; /* Añadido para posicionamiento relativo */
+}
+
+/* Contenedor para los botones de navegación (nuevo) */
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+    max-width: 1200px; /* Limita el ancho máximo */
+    margin: 0 auto; /* Centra el contenedor */
+}
+
+.nav-tab {
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(229, 9, 20, 0.3), /* Usando el color accent con transparencia */
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.nav-tab:hover::before {
+    left: 100%;
+}
+
+.nav-tab:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-tab.active:hover {
+    box-shadow: 0 0 20px var(--accent);
+}
+
+
+
+
+
+.match-content img {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    height: 180px; /* Altura fija */
+    object-fit: cover; /* Mantiene la proporción recortando si es necesario */
+    display: block; /* Elimina espacio extra debajo de la imagen */
+    margin-bottom: 1rem; /* Espacio entre imagen y texto */
+}
+
+
+
+/* Estilos para el perfil de usuario */
+.user-profile-container {
+    position: absolute;
+    left: 20px;
+    display: none; /* Oculto por defecto */
+}
+
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    transition: all 0.3s;
+}
+
+.profile-name {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 31, 68, 0.95);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--accent);
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajuste para mantener el centrado de los tabs */
+.nav-tabs {
+    justify-content: center;
+    position: relative;
+}

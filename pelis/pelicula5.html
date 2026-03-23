@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Chica de la Aguja | Cartelera en Lima, Perú</title>
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #9b59b6;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, #34495e 100%);
+            --vintage: #8b5a2b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.8;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 90, 43, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, var(--primary) 0%, var(--dark) 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(155, 89, 182, 0.3);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/black-thread-light.png');
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Contenido principal */
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .movie-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .movie-poster {
+            flex: 0 0 350px;
+            text-align: center;
+            position: relative;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 3px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(139, 90, 43, 0.5);
+            transition: all 0.3s;
+            filter: sepia(20%) contrast(1.1);
+        }
+
+        .movie-poster img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(139, 90, 43, 0.4);
+            filter: sepia(10%) contrast(1.2);
+        }
+
+        .movie-title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--light);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .movie-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--vintage), var(--accent));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .movie-title:hover:after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .movie-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .meta-item {
+            padding: 10px 20px;
+            background: rgba(155, 89, 182, 0.1);
+            border-radius: 30px;
+            text-align: center;
+            flex: 1;
+            border: 1px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meta-item.highlight {
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+        }
+
+        .section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/fabric-of-squares.png');
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .section:hover {
+            border-color: rgba(155, 89, 182, 0.4);
+            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--vintage);
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cast-list {
+            margin-top: 15px;
+        }
+
+        .cast-title {
+            font-size: 1.3rem;
+            margin: 15px 0 5px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Botón */
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+            margin: 20px 0;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.6);
+            background: #8e44ad;
+        }
+
+        .back-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .back-button:hover:before {
+            left: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gradient);
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            border-top: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/black-thread.png');
+            opacity: 0.1;
+        }
+
+        .footer p {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Efectos especiales */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .movie-container {
+                flex-direction: column;
+            }
+            
+            .movie-poster {
+                order: -1;
+                margin-bottom: 30px;
+            }
+            
+            .movie-title {
+                font-size: 2.2rem;
+            }
+            
+            .movie-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Encabezado principal -->
+<header class="header">
+    <div class="container">
+        <h1>CARTELERA EN LIMA, PERÚ</h1>
+    </div>
+</header>
+
+<!-- Contenido principal -->
+<div class="container">
+    <div class="movie-container fade-in">
+        <!-- Columna izquierda (texto) -->
+        <div class="movie-info">
+            <!-- Título de la película -->
+            <h1 class="movie-title">LA CHICA DE LA AGUJA</h1>
+            <h2 class="movie-subtitle">The Girl with the Needle</h2>
+
+            <!-- Información básica -->
+            <div class="movie-meta">
+                <div class="meta-item">
+                    <p>2h 5min</p>
+                </div>
+                <div class="meta-item highlight">
+                    <p>DRAMA HISTÓRICO</p>
+                </div>
+            </div>
+
+            <!-- Sección de Sinopsis -->
+            <div class="section">
+                <h3 class="section-title">SINOPSIS</h3>
+                <p class="section-content">
+                    Karoline es una joven embarazada y desempleada que lucha por sobrevivir en la Copenhague posterior a la Primera Guerra Mundial. Es acogida por una carismática mujer mayor, Dagmar, a quien ayuda a dirigir su agencia de adopción clandestina. Ambas forman un vínculo inesperado y maternal, hasta que un descubrimiento repentino lo cambia todo. Basada en hechos reales, esta conmovedora película danesa explora temas de supervivencia, moralidad y los límites del amor maternal en tiempos de desesperación.
+                </p>
+            </div>
+
+            <!-- Sección de Créditos y reparto -->
+            <div class="section">
+                <h3 class="section-title">CRÉDITOS</h3>
+                <div class="section-content">
+                    <h4 class="cast-title">REPARTO PRINCIPAL</h4>
+                    <p>Vic Carmen Sonne (como Karoline), Trine Dyrholm (como Dagmar), Besir Zeciri</p>
+                    
+                    <h4 class="cast-title">DIRECCIÓN</h4>
+                    <p>Magnus von Horn</p>
+                    
+                    <h4 class="cast-title">GUIÓN</h4>
+                    <p>Magnus von Horn, Line Langebek</p>
+                    
+                    <h4 class="cast-title">PREMIOS</h4>
+                    <p>Premio Especial del Jurado - Festival de Cine de Venecia 2023</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha (imagen) -->
+        <div class="movie-poster">
+            <img src="https://cdn.apis.cineplanet.com.pe/CDN/media/entity/get/FilmPosterGraphic/HO00002438?referenceScheme=HeadOffice&allowPlaceHolder=true" alt="La Chica de la Aguja">
+        </div>
+    </div>
+
+    <!-- Botón de volver -->
+    <div style="text-align: center;">
+        <a href="../cartelera.html" class="back-button">VOLVER A CARTELERA</a>
+    </div>
+</div>
+
+<!-- Pie de página -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Cartelera de Cine - Lima, Perú</p>
+    </div>
+</footer>
+
+</body>
+</html>

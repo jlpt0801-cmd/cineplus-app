@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilo & Stitch - Cartelera en Lima, Perú</title>
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #0a1f44;
+            --secondary: #ff4d4d;
+            --accent: #00f0ff;
+            --dark: #0c0e1f;
+            --light: #f8f9ff;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, var(--accent), white);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Contenido principal */
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .movie-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .movie-poster {
+            flex: 0 0 350px;
+            text-align: center;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .movie-poster img:hover {
+            transform: scale(1.02);
+        }
+
+        .movie-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .movie-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .meta-item {
+            padding: 10px 20px;
+            background: rgba(0, 240, 255, 0.1);
+            border-radius: 30px;
+            text-align: center;
+            flex: 1;
+            border: 1px solid var(--accent);
+        }
+
+        .meta-item.highlight {
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .section:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cast-list {
+            margin-top: 15px;
+        }
+
+        .cast-title {
+            font-size: 1.3rem;
+            margin: 15px 0 5px;
+            color: white;
+        }
+
+        /* Botón */
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+            margin: 20px 0;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.6);
+            background: #ff3333;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gradient);
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .footer p {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .movie-container {
+                flex-direction: column;
+            }
+            
+            .movie-poster {
+                order: -1;
+                margin-bottom: 30px;
+            }
+            
+            .movie-title {
+                font-size: 2rem;
+            }
+            
+            .movie-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Encabezado principal -->
+<header class="header">
+    <div class="container">
+        <h1>CARTELERA EN LIMA, PERÚ</h1>
+    </div>
+</header>
+
+<!-- Contenido principal -->
+<div class="container">
+    <div class="movie-container">
+        <!-- Columna izquierda (texto) -->
+        <div class="movie-info">
+            <!-- Título de la película -->
+            <h1 class="movie-title">Lilo & Stitch</h1>
+            <h2 class="movie-subtitle">Lilo & Stitch</h2>
+
+            <!-- Información básica -->
+            <div class="movie-meta">
+                <div class="meta-item">
+                    <p>108 min</p>
+                </div>
+                <div class="meta-item highlight">
+                    <p>FAMILIAR</p>
+                </div>
+            </div>
+
+            <!-- Sección de Sinopsis -->
+            <div class="section">
+                <h3 class="section-title">Sinopsis</h3>
+                <p class="section-content">
+                    LILO Y STITCH es la conmovedora y divertidísima historia de una niña hawaiana y el alienígena fugitivo que la ayuda a reconstruir su familia. En esta nueva versión de acción real, la clásica historia cobra vida con efectos visuales revolucionarios y un corazón que sigue siendo tan grande como el original.
+                </p>
+            </div>
+
+            <!-- Sección de Créditos y reparto -->
+            <div class="section">
+                <h3 class="section-title">Créditos y reparto</h3>
+                <div class="section-content">
+                    <h4 class="cast-title">Actores</h4>
+                    <p>Maia Kealoha, Sydney Agudong, Zach Galifianakis, Billy Magnussen, Amy Hill</p>
+                    
+                    <h4 class="cast-title">Directores</h4>
+                    <p>Dean Fleischer-Camp</p>
+                    
+                    <h4 class="cast-title">Guionistas</h4>
+                    <p>Chris Kekaniokalani Bright, Dean Fleischer-Camp</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha (imagen) -->
+        <div class="movie-poster">
+            <img src="https://cdn.apis.cineplanet.com.pe/CDN/media/entity/get/FilmPosterGraphic/HO00002370?referenceScheme=HeadOffice&allowPlaceHolder=true" alt="Lilo & Stitch">
+        </div>
+    </div>
+
+    <!-- Botón de volver -->
+    <div style="text-align: center;">
+        <a href="../cartelera.html" class="back-button">Volver a Cartelera</a>
+    </div>
+</div>
+
+<!-- Pie de página -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Cartelera de Cine - Lima, Perú</p>
+    </div>
+</footer>
+
+</body>
+</html>

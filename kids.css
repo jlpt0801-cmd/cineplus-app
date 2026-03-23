@@ -1,0 +1,286 @@
+:root {
+    --accent: #00f0ff; /* Rojo Cinepolis/Netflix */
+    --dark: #141414;   /* Color de fondo oscuro */
+}
+
+/* Estilos generales */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Barra de navegación superior */
+.nav-tabs {
+    display: flex;
+    justify-content: center; /* Centra los elementos principales */
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative; /* Añadido para posicionamiento relativo */
+}
+
+/* Contenedor para los botones de navegación (nuevo) */
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+    max-width: 1200px; /* Limita el ancho máximo */
+    margin: 0 auto; /* Centra el contenedor */
+}
+
+
+.nav-tab {
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(229, 9, 20, 0.3), /* Usando el color accent con transparencia */
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.nav-tab:hover::before {
+    left: 100%;
+}
+
+.nav-tab:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-tab.active:hover {
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* Secciones de pantalla completa */
+.fullscreen-section {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+
+#section1 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img1.jpg');
+}
+
+#section2 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img2.jpg');
+}
+
+#section3 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img3.webp');
+}
+
+#section4 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img4.webp');
+}
+
+#section5 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img5.jpg');
+}
+
+#section6 {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/kids/img6.jpg');
+}
+
+/* Contenedor de contenido */
+.content-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 3px 3px 0px #ff6b6b;
+    color: #f9ca24;
+}
+
+/* Contenedor multimedia */
+.media-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.video-container {
+    flex: 1;
+    transition: all 0.5s ease;
+    max-width: 500px;
+}
+
+.kid-video {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.video-container:hover .kid-video {
+    transform: scale(1.2);
+    box-shadow: 0 15px 30px rgba(249, 202, 36, 0.5);
+}
+
+.synopsis {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    color: #333;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .media-content {
+        flex-direction: column;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .synopsis {
+        font-size: 1rem;
+    }
+}
+
+
+/* Estilos para el perfil de usuario */
+.user-profile-container {
+    position: absolute;
+    left: 20px;
+    display: none; /* Oculto por defecto */
+}
+
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    transition: all 0.3s;
+}
+
+.profile-name {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 31, 68, 0.95);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--accent);
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajuste para mantener el centrado de los tabs */
+.nav-tabs {
+    justify-content: center;
+    position: relative;
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePlus | Mi Perfil</title>
+    <link rel="stylesheet" href="inicio.css">
+    <style>
+        /* Estilos específicos para la página de perfil */
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(10, 31, 68, 0.6);
+            border-radius: 15px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+        }
+        
+        .profile-info h2 {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .recent-activity {
+            margin-top: 2rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        
+        .activity-icon {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Incluye tu barra de navegación aquí -->
+    
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="images/avatares/avatar1.jpg" alt="Avatar" class="profile-avatar" id="profileAvatar">
+            <div class="profile-info">
+                <h2 id="profileUsername">NombreUsuario</h2>
+                <p>Miembro desde: <span id="memberSince">Enero 2023</span></p>
+                <button class="edit-profile-btn" onclick="location.href='configuracion.html'">Editar Perfil</button>
+            </div>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Películas vistas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Series completadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Eventos reservados</div>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--accent); margin-top: 2rem;">Preferencias</h3>
+        <div class="preferences">
+            <div class="pref-item">
+                <span>Género favorito:</span>
+                <strong id="favGenre">Ciencia Ficción</strong>
+            </div>
+            <div class="pref-item">
+                <span>Idioma preferido:</span>
+                <strong>Español Latino</strong>
+            </div>
+            <div class="pref-item">
+                <span>Calidad de video:</span>
+                <strong>4K Ultra HD</strong>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--accent); margin-top: 2rem;">Actividad reciente</h3>
+        <div class="recent-activity">
+            <div class="activity-item">
+                <div class="activity-icon">🎬</div>
+                <div>
+                    <p>Viste <strong>Duna: Parte 2</strong></p>
+                    <small>Hace 2 días</small>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon">⭐</div>
+                <div>
+                    <p>Calificaste <strong>Interstellar</strong> con 5 estrellas</p>
+                    <small>Hace 5 días</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Cargar datos del usuario
+        document.addEventListener('DOMContentLoaded', function() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioActual'));
+            if (usuario) {
+                document.getElementById('profileUsername').textContent = usuario.username;
+                document.getElementById('profileAvatar').src = usuario.avatar;
+                // Puedes cargar más datos del usuario aquí
+            }
+        });
+    </script>
+</body>
+</html>

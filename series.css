@@ -1,0 +1,533 @@
+:root {
+    --accent: #00f0ff; /* Rojo Cinepolis/Netflix */
+    --dark: #141414;   /* Color de fondo oscuro */
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--dark);
+}
+
+/* Barra de navegación superior */
+.nav-tabs {
+    display: flex;
+    justify-content: center; /* Centra los elementos principales */
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative; /* Añadido para posicionamiento relativo */
+}
+
+/* Contenedor para los botones de navegación (nuevo) */
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+    max-width: 1200px; /* Limita el ancho máximo */
+    margin: 0 auto; /* Centra el contenedor */
+}
+
+.nav-tab {
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(229, 9, 20, 0.3), /* Usando el color accent con transparencia */
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.nav-tab:hover::before {
+    left: 100%;
+}
+
+.nav-tab:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-tab.active:hover {
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* Resto de tus estilos existentes... */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://estaticos.elcolombiano.com/binrepository/1200x800/1c159/1200d627/none/11101/BDXB/portugal-campeon-liga-de-naciones-afp_48050250_20250608174318.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.netflix-header {
+    padding: 20px 50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Resto de tus estilos... */
+
+.logo {
+    color: #00f0ff;
+    font-size: 40px;
+    font-weight: bold;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* Serie destacada */
+.featured-series {
+    padding: 100px 50px 30px;
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+.netflix-original-badge {
+    color: #00f0ff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.series-title {
+    font-size: 48px;
+    margin: 0 0 10px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.series-info {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.series-info span {
+    margin-right: 15px;
+}
+
+.rating {
+    color: #46d369;
+}
+
+.series-description {
+    max-width: 500px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.series-cast, .series-genres {
+    color: #aaa;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.my-list-btn {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.my-list-btn:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
+/* Carrusel de series mejorado */
+.series-carousel {
+    padding: 0 50px 40px;
+    margin-top: 20px;
+    position: relative;
+}
+
+.carousel-title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.series-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+}
+
+.series-container::-webkit-scrollbar {
+    height: 8px;
+    background-color: transparent;
+}
+
+.series-container::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.series-container::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.series-item {
+    position: relative;
+    flex: 0 0 auto;
+    width: 220px;
+    transition: transform 0.3s ease;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .series-item {
+        width: 250px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .series-item {
+        width: 280px;
+    }
+}
+
+.series-poster {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 150%;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.series-poster img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.video-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.video-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.series-item:hover .video-preview {
+    opacity: 1;
+}
+
+.series-item:hover .series-poster img {
+    opacity: 0;
+}
+
+.series-item:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.series-logo {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    font-size: 12px;
+    z-index: 3;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #e50914;
+    color: white;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+/* Flechas de navegación */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(100% - 100px);
+    left: 50px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.carousel-button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 60px;
+    font-size: 20px;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.carousel-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+/* Estado de arrastre */
+.grabbing {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.grabbing .series-item {
+    transform: none;
+    transition: none;
+}
+
+
+
+
+/* Estilos para el modal */
+.video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 80%;
+    max-width: 900px;
+    background: #141414;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.video-container {
+    width: 100%;
+    padding-top: 56.25%; /* Relación 16:9 */
+    position: relative;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.seasons-container {
+    padding: 20px;
+    color: white;
+}
+
+.seasons-list {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.season-btn {
+    background: rgba(109, 109, 110, 0.7);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.season-btn:hover {
+    background: rgba(109, 109, 110, 0.9);
+}
+
+.season-btn.active {
+    background: var(--accent);
+    color: black;
+    font-weight: bold;
+}
+
+
+/* Estilos para el perfil de usuario */
+.user-profile-container {
+    position: absolute;
+    left: 20px;
+    display: none; /* Oculto por defecto */
+}
+
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    transition: all 0.3s;
+}
+
+.profile-name {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 31, 68, 0.95);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--accent);
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajuste para mantener el centrado de los tabs */
+.nav-tabs {
+    justify-content: center;
+    position: relative;
+}

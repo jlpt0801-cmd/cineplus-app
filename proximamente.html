@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Próximos Estrenos - Cine</title>
+    <link rel="stylesheet" href="proximamente.css">
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+</head>
+<body>
+                <!-- Barra de navegación superior -->
+                <nav class="nav-tabs">
+    <!-- Perfil de usuario (izquierda) -->
+    <div class="user-profile-container" id="userProfileContainer">
+        <div class="user-profile">
+            <img id="profileImage" src="images/avatares/avatar1.jpg" alt="Foto de perfil" class="profile-pic">
+            <span id="profileName" class="profile-name">Usuario</span>
+            <div class="profile-dropdown">
+                <a href="perfil.html">Mi Perfil</a>
+                <a href="configuracion.html">Configuración</a>
+                <a href="#" onclick="cerrarSesion(); return false;">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor para los botones de navegación (centrados) -->
+    <div class="nav-buttons-container">
+        <div class="nav-tab"><a href="cartelera.html" class="nav-link">PRINCIPAL</a></div>
+        <div class="nav-tab"><a href="series.html" class="nav-link">SERIES</a></div>
+        <div class="nav-tab"><a href="deporte.html" class="nav-link">EVENTOS DEPORTIVOS</a></div>
+        <div class="nav-tab"><a href="proximamente.html" class="nav-link">PROXIMAMENTE</a></div>
+        <div class="nav-tab"><a href="kids.html" class="nav-link">SECCIÓN KIDS</a></div>
+    </div>
+</nav>
+
+    <div class="cine-container">
+        <h1 class="main-title">Películas</h1>
+        <h2 class="subtitle">Encartelera <span>Próximos estrenos</span></h2>
+        
+        <div class="movie-grid">
+            <!-- Película 1 -->
+            <div class="movie-card">
+                <div class="ribbon">PREVENTA</div>
+                <div class="movie-image" style="background-image: url('Images/proximamente/img1.jpg')"></div>
+            <!-- Dentro de cada movie-card, reemplaza el movie-info con esto: -->
+                <div class="movie-info">
+                <h3>BRAD PITT</h3>
+                    <div class="movie-hover-info">
+                        <div class="release-date">25 Junio 2025</div>
+                        <div class="movie-meta">Acción, 2h 35min, +14</div>
+                        <button class="buy-btn">Comprar</button>
+                        <a href="#" class="details-link">+ Ver Detalles</a>
+                        <div class="bk-info">BK CINS2 DE JULIO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Película 2 -->
+            <div class="movie-card">
+                <div class="ribbon">PREVENTA</div>
+                <div class="movie-image" style="background-image: url('Images/proximamente/img2.jpg')"></div>
+                <div class="movie-info">
+                    <h3>SUPERMAN</h3>
+                    <p class="movie-description">IN ORIO DE INDO</p>
+                    <div class="movie-hover-info">
+                        <div class="release-date">11 de julio de 2025</div>
+                        <div class="movie-meta">Acción, 2h 9m, 14+</div>
+                        <button class="buy-btn">Comprar</button>
+                        <a href="#" class="details-link">+ Ver Detalles</a>
+                        <div class="bk-info">BK CINS2 DE JULIO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Película 3 -->
+            <div class="movie-card">
+                <div class="ribbon">PREVENTA</div>
+                <div class="movie-image" style="background-image: url('Images/proximamente/img3.jpg')"></div>
+                <div class="movie-info">
+                    <h3>JURASSIC WORLD REBIRTH</h3>
+                    <p class="movie-description">IN ORIO DE INDO</p>
+                    <div class="movie-hover-info">
+                        <div class="release-date">2 de julio de 2025</div>
+                        <div class="movie-meta">Acción, 2h 13m, 14+</div>
+                        <button class="buy-btn">Comprar</button>
+                        <a href="#" class="details-link">+ Ver Detalles</a>
+                        <div class="bk-info">BK CINS2 DE JULIO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Película 4 -->
+            <div class="movie-card">
+                <div class="ribbon">PREVENTA</div>
+                <div class="movie-image" style="background-image: url('Images/proximamente/img4.jpg')"></div>
+                <div class="movie-info">
+                    <h3>ROGER WATERS</h3>
+                    <p class="movie-description">IN ORIO DE INDO</p>
+                    <div class="movie-hover-info">
+                        <div class="release-date">23 de mayo de 2025</div>
+                        <div class="movie-meta">Acción, 2h 13m, 14+</div>
+                        <button class="buy-btn">Comprar</button>
+                        <a href="#" class="details-link">+ Ver Detalles</a>
+                        <div class="bk-info">BK CINS2 DE JULIO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Película 5 -->
+            <div class="movie-card">
+                <div class="ribbon">PREVENTA</div>
+                <div class="movie-image" style="background-image: url('Images/proximamente/img5.jpg')"></div>
+                <div class="movie-info">
+                    <h3>LOCOS DE AMOR</h3>
+                    <p class="movie-description">POR FINALES, NOS SONAMOS DETENIDOS.</p>
+                    <div class="movie-hover-info">
+                        <div class="release-date">5 de mayo de 2025</div>
+                        <div class="movie-meta">Comedia, 1h 51m, 14+</div>
+                        <button class="buy-btn">Comprar</button>
+                        <a href="#" class="details-link">+ Ver Detalles</a>
+                        <div class="bk-info">BK CINS2 DE JULIO</div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="proximamente.js"></script>
+    <script src="proteccion.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

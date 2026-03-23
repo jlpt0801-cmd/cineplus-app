@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEPOLIS - Experiencia Cinematográfica Futurista</title>
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <div class="particles"></div>
+
+    <!-- Header holográfico -->
+    <header class="header">
+        <h1>CINEPOLIS</h1>
+        <p>EL FUTURO DEL CINE</p>
+    </header>
+
+    <!-- Navegación futurista -->
+        <!-- Barra de navegación superior -->
+        <nav class="nav-tabs">
+    <!-- Perfil de usuario (izquierda) -->
+    <div class="user-profile-container" id="userProfileContainer">
+        <div class="user-profile">
+            <img id="profileImage" src="images/avatares/avatar1.jpg" alt="Foto de perfil" class="profile-pic">
+            <span id="profileName" class="profile-name">Usuario</span>
+            <div class="profile-dropdown">
+                <a href="perfil.html">Mi Perfil</a>
+                <a href="configuracion.html">Configuración</a>
+                <a href="#" onclick="cerrarSesion(); return false;">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor para los botones de navegación (centrados) -->
+    <div class="nav-buttons-container">
+        <div class="nav-tab"><a href="cartelera.html" class="nav-link">PRINCIPAL</a></div>
+        <div class="nav-tab"><a href="series.html" class="nav-link">SERIES</a></div>
+        <div class="nav-tab"><a href="deporte.html" class="nav-link">EVENTOS DEPORTIVOS</a></div>
+        <div class="nav-tab"><a href="proximamente.html" class="nav-link">PROXIMAMENTE</a></div>
+        <div class="nav-tab"><a href="kids.html" class="nav-link">SECCIÓN KIDS</a></div>
+    </div>
+</nav>
+
+    <!-- Hero section con efecto parallax -->
+    <div class="hero-container">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">LILO & STITCH: LIVE ACTION</h1>
+            <p class="hero-subtitle">La clásica historia de Disney como nunca antes la habías visto. Una experiencia cinematográfica revolucionaria.</p>
+            <a href="boleteria.html" class="cta-button">COMPRAR BOLETOS</a>
+        </div>
+    </div>
+
+    <!-- Social media flotante -->
+    <div class="social-float">
+        <a href="https://cinepolis.com.pe/" class="social-icon" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" width="20" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com/cinepolis.pe/" class="social-icon" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="20" alt="Instagram">
+        </a>
+        <a href="https://x.com/cinepolispe" class="social-icon" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" width="20" alt="Twitter">
+        </a>
+    </div>
+
+    <!-- Sección de estrenos con carrusel -->
+    <section class="movies-section">
+        <div class="section-header">
+            <h2>ESTRENOS DE LA SEMANA</h2>
+            <p>JUEVES 29 DE MAYO DESDE LAS 7:00 PM</p>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-button prev" aria-label="Anterior">&#10094;</button>
+            
+            <div class="movies-carousel">
+                <!-- Película 1 -->
+<div class="movie-card">
+    <!-- Contenedor para imagen + video (nuevo) -->
+    <div class="movie-poster-container">
+        <img src="Images/lilo.jpg" alt="Lilo y Stitch" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/lilo.jpg">
+            <source src="videos/lilo-trailer.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+    </div>
+    
+    <div class="movie-info">
+        <h3>LILO & STITCH</h3>
+        <div class="movie-meta">
+            <span class="movie-rating">★★★★☆</span>
+            <span>PG-13</span>
+        </div>
+        <p class="movie-description">El clásico animado cobra vida en esta adaptación de acción real que promete emociones intensas.</p>
+        <a href="pelis/pelicula1.html" class="movie-button">VER DETALLES</a>
+        <!-- Botón opcional para reproducir manualmente -->
+    </div>
+</div>
+
+                <!-- Película 2 -->
+<!-- Ejemplo para MISIÓN IMPOSIBLE (repite este patrón en todas) -->
+<div class="movie-card">
+    <div class="movie-poster-container">
+        <img src="Images/imposible.jpg" alt="Misión Imposible" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/imposible.jpg">
+            <source src="videos/pelicula2.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="movie-info">
+        <h3>MISIÓN IMPOSIBLE: SENTENCIA FINAL</h3>
+        <div class="movie-meta">
+            <span class="movie-rating">★★★★★</span>
+            <span>PG-13</span>
+        </div>
+        <p class="movie-description">Ethan Hunt enfrenta su misión más peligrosa en el épico final de la saga.</p>
+        <a href="pelis/pelicula2.html" class="movie-button">VER DETALLES</a>
+    </div>
+</div>
+
+                <!-- Película 3 -->
+                <div class="movie-card">
+    <div class="movie-poster-container">
+        <img src="Images/destino.jpg" alt="Destino Final" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/destino.jpg">
+            <source src="videos/pelicula3.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>DESTINO FINAL: LAZOS DE SANGRE</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★☆☆</span>
+                            <span>R</span>
+                        </div>
+                        <p class="movie-description">La muerte regresa con un nuevo grupo de víctimas en esta entrega escalofriante.</p>
+                        <a href="pelis/pelicula3.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+
+                <!-- Película 4 -->
+                <div class="movie-card">
+    <div class="movie-poster-container">
+        <img src="Images/karate.jpg" alt="Karate Kid" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/karate.jpg">
+            <source src="videos/pelicula4.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>KARATE KID: LEYENDAS</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★★☆</span>
+                            <span>PG-13</span>
+                        </div>
+                        <p class="movie-description">Una nueva generación descubre el camino del honor y la disciplina.</p>
+                        <a href="pelis/pelicula4.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+
+                <!-- Película 5 -->
+                <div class="movie-card">
+                        <div class="movie-poster-container">
+        <img src="Images/lachica.jpg" alt="La Chica de la Aguja" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/lachica.jpg">
+            <source src="videos/pelicula5.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>LA CHICA DE LA AGUJA</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★☆☆</span>
+                            <span>R</span>
+                        </div>
+                        <p class="movie-description">Un thriller psicológico que te mantendrá al borde del asiento.</p>
+                        <a href="pelis/pelicula5.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+
+                <!-- Película 6 -->
+                <div class="movie-card">
+                                            <div class="movie-poster-container">
+        <img src="Images/soltera.jpg" alt="Soltera, Casada, Viuda, Divorciada 2" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/soltera.jpg">
+            <source src="videos/pelicula6.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>SOLTERA, CASADA, VIUDA, DIVORCIADA 2</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★☆☆☆</span>
+                            <span>PG-13</span>
+                        </div>
+                        <p class="movie-description">La comedia del año que explora las relaciones desde una nueva perspectiva.</p>
+                        <a href="pelis/pelicula6.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+
+                <!-- Película 7 -->
+                <div class="movie-card">
+    <div class="movie-poster-container">
+        <img src="Images/vengadores.jpg" alt="Thunderbolts" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/vengadores.jpg">
+            <source src="videos/pelicula7.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>THUNDERBOLTS</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★★☆</span>
+                            <span>PG-13</span>
+                        </div>
+                        <p class="movie-description">Los anti-héroes más peligrosos del universo Marvel se unen para una misión imposible.</p>
+                        <a href="pelis/pelicula7.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+
+                <!-- Película 8 -->
+                <div class="movie-card">
+                        <div class="movie-poster-container">
+        <img src="Images/minecraft.jpg" alt="Minecraft" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/minecraft.jpg">
+            <source src="videos/pelicula8.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>MINECRAFT: LA PELÍCULA</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★☆☆</span>
+                            <span>PG</span>
+                        </div>
+                        <p class="movie-description">El videojuego más vendido cobra vida en esta aventura épica.</p>
+                        <a href="pelis/pelicula8.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+            
+
+                <!-- Película 9 -->
+                <div class="movie-card">
+                        <div class="movie-poster-container">
+        <img src="Images/jurassic.jpg" alt="Minecraft" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/jurassic.jpg">
+            <source src="videos/pelicula9.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>Jurassic World Rebirth</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★☆☆☆</span>
+                            <span>PG-13</span>
+                        </div>
+                        <p class="movie-description">El Renacer es una próxima película británica-estadounidense de acción, aventura y ciencia ficción, dirigida por Gareth Edwards.</p>
+                        <a href="pelis/pelicula9.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+            
+                    <!-- Película 10 -->
+                <div class="movie-card">
+                        <div class="movie-poster-container">
+        <img src="Images/farfan.jpg" alt="El 10 de la Calle" class="movie-poster">
+        <video class="movie-trailer" loop preload="none" poster="Images/farfan.jpg">
+            <source src="videos/pelicula10.mp4" type="video/mp4">
+        </video>
+    </div>
+                    <div class="movie-info">
+                        <h3>La Foquita : El 10 de la calle</h3>
+                        <div class="movie-meta">
+                            <span class="movie-rating">★★★☆☆</span>
+                            <span>PG</span>
+                        </div>
+                        <p class="movie-description">Un historia llena de emociones, que narra las vivencias de Jefferson Farfán.</p>
+                        <a href="pelis/pelicula10.html" class="movie-button">VER DETALLES</a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-button next" aria-label="Siguiente">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Footer futurista -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">CINEPOLIS</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Cines</a>
+                <a href="#" class="footer-link">Promociones</a>
+                <a href="#" class="footer-link">Eventos</a>
+                <a href="#" class="footer-link">Club VIP</a>
+                <a href="#" class="footer-link">Contacto</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://cinepolis.com.pe/" class="footer-social-icon" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" width="16" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/cinepolis.pe/" class="footer-social-icon" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="16" alt="Instagram">
+                </a>
+                <a href="https://x.com/cinepolispe" class="footer-social-icon" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" width="16" alt="Twitter">
+                </a>
+                <a href="https://www.youtube.com/@CinepolisOnline" class="footer-social-icon" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" width="16" alt="YouTube">
+                </a>
+            </div>
+            <p class="copyright">© 2025 CINEPOLIS - TODOS LOS DERECHOS RESERVADOS | EXPERIENCIA FUTURISTA</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="proteccion.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

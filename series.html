@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sección de Series - Estilo Cinepolis</title>
+    <link rel="stylesheet" href="series.css">
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+</head>
+<body>
+    <div class="background-image"></div>
+
+        <!-- Barra de navegación superior -->
+            <nav class="nav-tabs">
+    <!-- Perfil de usuario (izquierda) -->
+    <div class="user-profile-container" id="userProfileContainer">
+        <div class="user-profile">
+            <img id="profileImage" src="images/avatares/avatar1.jpg" alt="Foto de perfil" class="profile-pic">
+            <span id="profileName" class="profile-name">Usuario</span>
+            <div class="profile-dropdown">
+                <a href="perfil.html">Mi Perfil</a>
+                <a href="configuracion.html">Configuración</a>
+                <a href="#" onclick="cerrarSesion(); return false;">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor para los botones de navegación (centrados) -->
+    <div class="nav-buttons-container">
+        <div class="nav-tab"><a href="cartelera.html" class="nav-link">PRINCIPAL</a></div>
+        <div class="nav-tab"><a href="series.html" class="nav-link">SERIES</a></div>
+        <div class="nav-tab"><a href="deporte.html" class="nav-link">EVENTOS DEPORTIVOS</a></div>
+        <div class="nav-tab"><a href="proximamente.html" class="nav-link">PROXIMAMENTE</a></div>
+        <div class="nav-tab"><a href="kids.html" class="nav-link">SECCIÓN KIDS</a></div>
+    </div>
+</nav>
+    
+    <div class="netflix-header">
+        <div class="logo">CINEPOLIS</div>
+    </div>
+
+    <div class="featured-series">
+        <div class="netflix-original-badge">CINEPOLIS ORIGINAL</div>
+        <h1 class="series-title">Ronaldo – Documental</h1>
+        <div class="series-info">
+            <span class="rating">★★★★★</span>
+            <span class="year">2015</span>
+            <span class="seasons">2 Seasons</span>
+            <span class="quality">ULTRA HD4K 5.1</span>
+        </div>
+        <p class="series-description">
+            Muestra un año en la vida de Cristiano Ronaldo, incluyendo su vida familiar, entrenamientos, partidos y rivalidad con Messi. Tiene acceso íntimo a su entorno personal.
+        </p>
+        <div class="series-cast">Charlie Cox, Deborah Ann Wolf, Elden Henson</div>
+        <div class="series-genres">TV Shows, Crime TV Shows</div>
+        <button class="my-list-btn">Mi Lista</button>
+    </div>
+
+    <div class="series-carousel">
+        <h2 class="carousel-title">Series populares</h2>
+        <div class="carousel-nav">
+            <button class="carousel-button prev">&lt;</button>
+            <button class="carousel-button next">&gt;</button>
+        </div>
+        <div class="series-container">
+            <!-- Serie 1 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie1.jpg" alt="Rosario Tijeras">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 2 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie2.jpg" alt="Wednesday">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 3 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie3.jpg" alt="Engaños">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 4 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie4.jpg" alt="The Resident">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 5 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie5.jpg" alt="The Rookie">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie5.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 6 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie6.jpg" alt="Squid Game">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie6.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+            
+            <!-- Serie 7 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie7.jpg" alt="The World">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie7.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 8 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie8.jpg" alt="Neymar">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie8.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 9 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie9.jpg" alt="Georgina">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie9.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 10 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie10.jpg" alt="Bridgerton">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie10.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+
+            <!-- Serie 11 -->
+            <div class="series-item">
+                <div class="series-poster">
+                    <img src="Images/series/serie11.jpg" alt="Ronaldo">
+                    <div class="video-preview">
+                        <video loop playsinline preload="none">
+                            <source src="videos/series/serie11.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="badge">NEW EPISODES WEEKLY</div>
+                <div class="series-logo">CINEPOLIS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para reproducir contenido -->
+<div class="video-modal" id="videoModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="video-container">
+            <video id="modalVideo" controls autoplay>
+                <!-- El source se actualizará dinámicamente -->
+            </video>
+        </div>
+        <div class="seasons-container">
+            <h3>Temporadas</h3>
+            <div class="seasons-list" id="seasonsList">
+                <!-- Las temporadas se generarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="series.js"></script>
+    <script src="proteccion.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

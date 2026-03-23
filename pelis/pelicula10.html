@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Foquita: El 10 de la calle | Cartelera Lima</title>
+    <link rel="icon" href="https://static.cinepolis.com/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #212121;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header con efecto de gradiente */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/football-no-lines.png');
+            opacity: 0.1;
+        }
+        
+        /* Contenedor principal */
+        .movie-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        /* Columna de información */
+        .movie-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* Columna de poster */
+        .movie-poster {
+            flex: 0 0 350px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .movie-poster img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+        }
+        
+        .movie-poster img:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+        
+        /* Título de la película */
+        .movie-title {
+            margin-bottom: 1.5rem;
+        }
+        
+        .movie-title h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        
+        .movie-title p {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Información básica */
+        .movie-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .meta-item {
+            flex: 1;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid var(--primary);
+        }
+        
+        .meta-item .time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .meta-item .genre {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+        
+        /* Secciones */
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-content {
+            font-size: 1rem;
+            color: #444;
+        }
+        
+        /* Lista de reparto */
+        .cast-list {
+            margin-top: 1rem;
+        }
+        
+        .cast-item {
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .cast-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cast-role {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        /* Botón */
+        .back-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(29, 53, 87, 0.4);
+            letter-spacing: 1.5px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .movie-container {
+                flex-direction: column;
+            }
+            
+            .movie-poster {
+                order: -1;
+                margin-bottom: 2rem;
+            }
+            
+            .movie-title h2 {
+                font-size: 2rem;
+            }
+            
+            .movie-meta {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Encabezado principal -->
+<header class="header">
+    <h1>Cartelera en Lima, Perú</h1>
+</header>
+
+<!-- Contenido principal -->
+<div class="movie-container">
+    <!-- Columna de información -->
+    <div class="movie-info">
+        <!-- Título -->
+        <div class="movie-title">
+            <h2>La Foquita: El 10 de la calle</h2>
+            <p>La historia del ídolo peruano</p>
+        </div>
+        
+        <!-- Información básica -->
+        <div class="movie-meta">
+            <div class="meta-item">
+                <div class="time">1h 40m</div>
+                <div>Duración</div>
+            </div>
+            <div class="meta-item">
+                <div class="genre">Comedia/Drama</div>
+                <div>Género</div>
+            </div>
+        </div>
+        
+        <!-- Sinopsis -->
+        <div class="section">
+            <h3 class="section-title">Sinopsis</h3>
+            <div class="section-content">
+                <p>La Foquita: El 10 de la calle es una película biográfica peruana del 2020 basada en la vida del futbolista Jefferson Farfán. Producida por Lfante Films y distribuida por New Century Films, filial peruana de Warner Bros. en Perú.</p>
+                <p>Dirigida por Martin Casapía Casanova y escrita por los guionistas argentinos Güido Simonetti y Viviana Negro, el filme narra la vida del futbolista desde su infancia en su camino profesional en el deporte hasta la antesala a la Copa Mundial de Fútbol de 2018. Protagonizada por Jean Franco Sánchez, Juan Carlos Rey de Castro, Eva Ayllón, Anaí Padilla y Ramón García.</p>
+            </div>
+        </div>
+        
+        <!-- Reparto -->
+        <div class="section">
+            <h3 class="section-title">Reparto y Créditos</h3>
+            <div class="section-content">
+                <div class="cast-list">
+                    <div class="cast-item">
+                        <div class="cast-role">Juan Carlos Rey de Castro</div>
+                        <div>Como Jefferson Farfán</div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-role">Anaí Padilla</div>
+                        <div>Reparto principal</div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-role">Eva Ayllón</div>
+                        <div>Reparto principal</div>
+                    </div>
+                    <div class="cast-item">
+                        <div class="cast-role">Martin Casapía Casanova</div>
+                        <div>Director</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Columna de poster -->
+    <div class="movie-poster">
+        <img src="https://m.media-amazon.com/images/S/pv-target-images/187286ffc2a60d004902a9e8b48d7fec8fd188644466a6738bf7d5efa1cfb719.jpg" 
+            alt="Poster de La Foquita: El 10 de la calle">
+    </div>
+</div>
+
+<!-- Botón de volver -->
+<div style="text-align: center;">
+    <a href="../cartelera.html" class="back-button">Volver a Cartelera</a>
+</div>
+
+<!-- Pie de página -->
+<footer class="footer">
+    <p>&copy; 2025 Cartelera de Cine - Lima, Perú</p>
+</footer>
+
+</body>
+</html>

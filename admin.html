@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Cinepolis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #212121;
+            --light: #f8f9fa;
+            --success: #2a9d8f;
+            --warning: #FFD700;
+            --danger: #e63946;
+            --futuristic: #00d2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0f0f1a 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-header h1 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .admin-header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .dropdown-divider {
+            margin: 0.3rem 0;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .admin-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.3rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--futuristic) 0%, #00a8ff 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-refresh {
+            background: white;
+            color: var(--secondary);
+            border: 1px solid #ddd;
+        }
+
+        .btn-refresh:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #1d6f65 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #c1121f 100%);
+            color: white;
+        }
+
+        .payments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--warning);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-card.confirmed {
+            border-left-color: var(--success);
+        }
+
+        .payment-card.rejected {
+            border-left-color: var(--danger);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-id {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .payment-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .payment-method {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .payment-details {
+            margin: 1rem 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .status-confirmed {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--success);
+        }
+
+        .status-rejected {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--danger);
+        }
+
+        .loading-message, .no-payments-message {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+            grid-column: 1 / -1;
+        }
+
+        .error-message {
+            color: var(--danger);
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .payments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div>
+            <h1><i class="fas fa-film me-2"></i>PANEL DE ADMINISTRACIÓN</h1>
+            <p>Gestión de pagos y reservas - Cinepolis</p>
+        </div>
+        <div class="user-menu">
+            <button class="btn btn-refresh" id="refresh-btn">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </button>
+            <div class="dropdown">
+                <div class="user-avatar dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-user"></i>
+                </div>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                    <li><h6 class="dropdown-header" id="user-email">admin@cinepolis.com</h6></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <div class="admin-toolbar">
+            <h2 class="section-title">Pagos Pendientes</h2>
+            <div class="payment-filters">
+                <button class="btn btn-primary" id="filter-all">
+                    <i class="fas fa-list"></i> Todos
+                </button>
+            </div>
+        </div>
+
+        <div class="payments-grid" id="payments-list">
+            <p class="loading-message" id="loading-message">
+                <i class="fas fa-spinner fa-spin"></i> Cargando pagos pendientes...
+            </p>
+            <p class="no-payments-message" id="no-payments-message" style="display: none;">
+                <i class="far fa-check-circle"></i> No hay pagos pendientes
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS para el dropdown -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Configuración Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyA64VKyKDt9-vYVE93MKhHxRoHpmW0C4UI",
+            authDomain: "payments-56ad7.firebaseapp.com",
+            projectId: "payments-56ad7",
+            storageBucket: "payments-56ad7.appspot.com",
+            messagingSenderId: "556465390600",
+            appId: "1:556465390600:web:906d63ac93b14df088fdbd",
+            measurementId: "G-C5N1VQF2PK"
+        };
+
+        // Inicializar Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Verificar autenticación
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                // Si no está autenticado, redirigir al login
+                window.location.href = "admin-login.html";
+            } else {
+                // Mostrar email del usuario
+                document.getElementById('user-email').textContent = user.email;
+                // Cargar el panel de administración
+                initializeAdminPanel();
+            }
+        });
+
+        // Cerrar sesión
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            auth.signOut().then(() => {
+                window.location.href = "admin-login.html";
+            });
+        });
+
+        // Inicializar el panel de administración
+        function initializeAdminPanel() {
+            // Variables globales
+            let currentFilter = 'pending';
+            let unsubscribe;
+
+            // Función para crear el elemento de pago
+            function createPaymentCard(payment, paymentId) {
+                const paymentCard = document.createElement('div');
+                paymentCard.className = `payment-card ${payment.status || 'pending'}`;
+                
+                paymentCard.innerHTML = `
+                    <div class="payment-header">
+                        <span class="payment-id">#${paymentId}</span>
+                        <span class="payment-date">${formatFirestoreTimestamp(payment.timestamp)}</span>
+                    </div>
+                    
+                    <div class="payment-method">${payment.paymentMethod ? payment.paymentMethod.toUpperCase() : 'NO ESPECIFICADO'}</div>
+                    
+                    <div class="payment-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Película:</span>
+                            <span class="detail-value">${payment.movie || 'No disponible'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Cine:</span>
+                            <span class="detail-value">${payment.cinema || 'No disponible'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Fecha:</span>
+                            <span class="detail-value">${payment.date || 'No disponible'} ${payment.time || ''}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Asientos:</span>
+                            <span class="detail-value">${payment.seats || 'No disponible'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Cliente:</span>
+                            <span class="detail-value">${payment.customerName || 'Anónimo'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total:</span>
+                            <span class="detail-value">${payment.total || 'No disponible'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Estado:</span>
+                        <span class="status-badge status-${payment.status || 'pending'}">
+                            ${payment.status ? payment.status.toUpperCase() : 'PENDIENTE'}
+                        </span>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        ${payment.status === 'pending' ? `
+                        <button class="btn btn-success" onclick="confirmPayment('${paymentId}')">
+                            <i class="fas fa-check"></i> Confirmar
+                        </button>
+                        <button class="btn btn-danger" onclick="rejectPayment('${paymentId}')">
+                            <i class="fas fa-times"></i> Rechazar
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+                
+                return paymentCard;
+            }
+
+            // Función para formatear fecha
+            function formatFirestoreTimestamp(timestamp) {
+                if (!timestamp) return 'No disponible';
+                const date = timestamp.toDate();
+                return date.toLocaleString('es-PE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+            // Cargar pagos
+            function loadPayments(filter = 'pending') {
+                const paymentsList = document.getElementById('payments-list');
+                const loadingMessage = document.getElementById('loading-message');
+                const noPaymentsMessage = document.getElementById('no-payments-message');
+
+                // Mostrar mensaje de carga
+                loadingMessage.style.display = 'block';
+                noPaymentsMessage.style.display = 'none';
+                paymentsList.innerHTML = '';
+                paymentsList.appendChild(loadingMessage);
+
+                // Si ya hay una suscripción, cancelarla
+                if (unsubscribe) unsubscribe();
+
+                // Crear la consulta según el filtro
+                let query = db.collection("payments").orderBy("timestamp", "desc");
+                
+                if (filter !== 'all') {
+                    query = query.where("status", "==", filter);
+                }
+
+                // Suscribirse a los cambios
+                unsubscribe = query.onSnapshot((snapshot) => {
+                    loadingMessage.style.display = 'none';
+                    
+                    if (snapshot.empty) {
+                        noPaymentsMessage.style.display = 'block';
+                        paymentsList.appendChild(noPaymentsMessage);
+                        return;
+                    }
+
+                    // Limpiar la lista
+                    paymentsList.innerHTML = '';
+                    
+                    // Agregar cada pago
+                    snapshot.forEach((doc) => {
+                        const payment = doc.data();
+                        const paymentId = doc.id;
+                        const paymentCard = createPaymentCard(payment, paymentId);
+                        paymentsList.appendChild(paymentCard);
+                    });
+                }, (error) => {
+                    console.error("Error al cargar pagos:", error);
+                    loadingMessage.style.display = 'none';
+                    paymentsList.innerHTML = '<p class="error-message">Error al cargar los pagos. Intenta recargar la página.</p>';
+                });
+            }
+
+            // Confirmar pago
+            window.confirmPayment = function(paymentId) {
+                if (confirm("¿Estás seguro de confirmar este pago?")) {
+                    db.collection("payments").doc(paymentId).update({
+                        status: "confirmed",
+                        confirmedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    })
+                    .catch((error) => {
+                        console.error("Error al confirmar pago:", error);
+                        alert("Error al confirmar el pago");
+                    });
+                }
+            }
+
+            // Rechazar pago
+            window.rejectPayment = function(paymentId) {
+                if (confirm("¿Estás seguro de rechazar este pago?")) {
+                    db.collection("payments").doc(paymentId).update({
+                        status: "rejected",
+                        rejectedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    })
+                    .catch((error) => {
+                        console.error("Error al rechazar pago:", error);
+                        alert("Error al rechazar el pago");
+                    });
+                }
+            }
+
+            // Configurar botones
+            document.getElementById('refresh-btn').addEventListener('click', () => {
+                loadPayments(currentFilter);
+            });
+            
+            document.getElementById('filter-all').addEventListener('click', () => {
+                currentFilter = 'all';
+                loadPayments(currentFilter);
+            });
+
+            // Cargar pagos inicialmente
+            loadPayments(currentFilter);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+:root {
+    --fifa-blue: #0033a0;
+    --fifa-light-blue: #00aeef;
+    --fifa-red: #ed1c24;
+    --dark: #0a0a0a;
+    --light: #ffffff;
+    --accent: #00f0ff; 
+    --dark: #141414;   /* Color de fondo oscuro */
+}
+
+/* Estilos generales */
+body {
+    font-family: 'DIN Next', Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark);
+    min-height: 100vh;
+}
+
+.cine-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-title {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.subtitle span {
+    font-weight: bold;
+    color: #e50914;
+}
+
+/* Grid de películas */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.movie-card {
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Lazo de preventa */
+.ribbon {
+    position: absolute;
+    top: 10px;
+    right: -25px;
+    background-color: #e50914;
+    color: white;
+    padding: 5px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    transform: rotate(45deg);
+    z-index: 1;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Imagen de la película */
+.movie-image {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #222;
+}
+
+.movie-description {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+}
+
+.version-item {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Barra de navegación superior */
+.nav-tabs {
+    display: flex;
+    justify-content: center; /* Centra los elementos principales */
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative; /* Añadido para posicionamiento relativo */
+}
+
+/* Contenedor para los botones de navegación (nuevo) */
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+    max-width: 1200px; /* Limita el ancho máximo */
+    margin: 0 auto; /* Centra el contenedor */
+}
+
+.nav-tab {
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(229, 9, 20, 0.3), /* Usando el color accent con transparencia */
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.nav-tab:hover::before {
+    left: 100%;
+}
+
+.nav-tab:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-tab.active:hover {
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* Agrega estos estilos al final de tu CSS */
+
+/* Efecto hover completo */
+.movie-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.movie-hover-info {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    color: white;
+    transition: bottom 0.3s ease;
+}
+
+.movie-card:hover .movie-hover-info {
+    bottom: 0;
+}
+
+.movie-card:hover .movie-info h3 {
+    color: white;
+}
+
+/* Estilos para los elementos del hover */
+.release-date {
+    color: #e50914;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.movie-meta {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.buy-btn {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    display: block;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #f40612;
+}
+
+.details-link {
+    color: #00aeef;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bk-info {
+    font-size: 12px;
+    color: #777;
+    font-style: italic;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+/* Ajuste para el ribbon */
+.movie-card:hover .ribbon {
+    z-index: 2; /* Para que quede sobre el hover */
+}
+
+
+/* Estilos para el perfil de usuario */
+.user-profile-container {
+    position: absolute;
+    left: 20px;
+    display: none; /* Oculto por defecto */
+}
+
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    transition: all 0.3s;
+}
+
+.profile-name {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 31, 68, 0.95);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--accent);
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajuste para mantener el centrado de los tabs */
+.nav-tabs {
+    justify-content: center;
+    position: relative;
+}
